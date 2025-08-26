@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studi Kasus Pencemaran Limbah B3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            transform: translateY(-2px);
+        }
+
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .case-study {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+            transition: transform 0.3s ease;
+        }
+
+        .case-study:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .case-study h3 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .case-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .detail-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-box h4 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .member-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .member-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .impact-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .impact-list li {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            position: relative;
+            padding-left: 50px;
+            transition: transform 0.2s ease;
+        }
+
+        .impact-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .impact-list li:before {
+            content: "⚠️";
+            position: absolute;
+            left: 15px;
+            font-size: 1.2em;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #27ae60;
+        }
+
+        .solution-box h4 {
+            color: #27ae60;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .case-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            transition: width 2s ease-in-out;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-left: 30px;
+        }
+
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: #e74c3c;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Studi Kasus Pencemaran Limbah B3</h1>
+            <p class="subtitle">Analisis Dampak dan Solusi Pencemaran Bahan Berbahaya dan Beracun</p>
+        </header>
+
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('home')">Beranda</button>
+            <button class="nav-btn" onclick="showSection('cases')">Studi Kasus</button>
+            <button class="nav-btn" onclick="showSection('team')">Tim Kelompok</button>
+            <button class="nav-btn" onclick="showSection('solutions')">Solusi</button>
+        </div>
+
+        <!-- Beranda Section -->
+        <div id="home" class="content-section active">
+            <h2>Tentang Limbah B3</h2>
+            <p style="font-size: 1.1em; margin-bottom: 30px; text-align: justify;">
+                Limbah Bahan Berbahaya dan Beracun (B3) merupakan limbah yang memiliki karakteristik mudah meledak, 
+                mudah terbakar, bersifat reaktif, beracun, menyebabkan infeksi, atau bersifat korosif. Pencemaran 
+                limbah B3 dapat memberikan dampak serius terhadap lingkungan dan kesehatan manusia.
+            </p>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span class="stat-number" id="counter1">0</span>
+                    <div>Juta Ton Limbah B3/Tahun di Indonesia</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="counter2">0</span>
+                    <div>Persen Limbah B3 Tidak Terkelola</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="counter3">0</span>
+                    <div>Kasus Pencemaran Besar</div>
+                </div>
+            </div>
+
+            <div class="case-study">
+                <h3>Mengapa Limbah B3 Berbahaya?</h3>
+                <ul class="impact-list">
+                    <li>Mencemari air tanah dan sumber air bersih</li>
+                    <li>Merusak ekosistem dan keanekaragaman hayati</li>
+                    <li>Menyebabkan penyakit serius pada manusia</li>
+                    <li>Mengganggu rantai makanan</li>
+                    <li>Merusak tanah pertanian</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Studi Kasus Section -->
+        <div id="cases" class="content-section">
+            <h2>3 Studi Kasus Pencemaran Limbah B3</h2>
+
+            <!-- Kasus 1: Minamata -->
+            <div class="case-study">
+                <h3>1. Tragedi Minamata, Jepang (1956-1970s)</h3>
+                <div class="case-details">
+                    <div class="detail-box">
+                        <h4>Penyebab</h4>
+                        <p>Perusahaan kimia Chisso membuang limbah merkuri ke Teluk Minamata selama puluhan tahun tanpa pengolahan yang proper.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Dampak</h4>
+                        <p>Lebih dari 2.000 orang terkena penyakit Minamata dengan gejala kerusakan sistem saraf, kelumpuhan, dan kematian.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Pencemaran</h4>
+                        <p>Merkuri terakumulasi dalam ikan dan makanan laut yang dikonsumsi penduduk lokal.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Pembelajaran</h4>
+                        <p>Pentingnya pengawasan ketat terhadap pembuangan limbah industri dan transparansi perusahaan.</p>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <strong>1932-1968:</strong> Chisso membuang limbah merkuri ke teluk
+                    </div>
+                    <div class="timeline-item">
+                        <strong>1956:</strong> Kasus pertama penyakit Minamata ditemukan
+                    </div>
+                    <div class="timeline-item">
+                        <strong>1968:</strong> Pemerintah mengakui kaitan antara limbah dan penyakit
+                    </div>
+                    <div class="timeline-item">
+                        <strong>1973:</strong> Mulai pembersihan teluk dan kompensasi korban
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kasus 2: Love Canal -->
+            <div class="case-study">
+                <h3>2. Love Canal, New York, AS (1978)</h3>
+                <div class="case-details">
+                    <div class="detail-box">
+                        <h4>Penyebab</h4>
+                        <p>Pembuangan 21.000 ton limbah kimia berbahaya oleh Hooker Chemical Company di kanal buatan yang kemudian dijadikan pemukiman.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Dampak</h4>
+                        <p>239 keluarga harus direlokasi, tingginya angka kanker, cacat lahir, dan keguguran di area tersebut.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Zat Berbahaya</h4>
+                        <p>Dioxin, benzene, dan berbagai bahan kimia karsinogenik lainnya.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Hasil</h4>
+                        <p>Lahirnya Superfund Act 1980 untuk pembersihan situs terkontaminasi di AS.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4>Tingkat Kontaminasi:</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;" id="contamination1"></div>
+                    </div>
+                    <p><strong>85%</strong> area pemukiman terkontaminasi bahan kimia berbahaya</p>
+                </div>
+            </div>
+
+            <!-- Kasus 3: Citarum -->
+            <div class="case-study">
+                <h3>3. Pencemaran Sungai Citarum, Indonesia (1990s-sekarang)</h3>
+                <div class="case-details">
+                    <div class="detail-box">
+                        <h4>Penyebab</h4>
+                        <p>Pembuangan limbah dari 2.000+ industri tekstil dan kimia, serta limbah domestik dari 9 juta penduduk.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Dampak</h4>
+                        <p>Sungai Citarum dinobatkan sebagai sungai terkotor di dunia, mengganggu pasokan air bersih untuk 25 juta orang.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Kontaminan</h4>
+                        <p>Merkuri, timbal, kromium, arsenik, dan berbagai bahan kimia tekstil.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Upaya</h4>
+                        <p>Program Citarum Harum sejak 2018 dengan anggaran Rp 82 triliun untuk rehabilitasi.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4>Parameter Pencemaran (melebihi baku mutu):</h4>
+                    <div style="margin: 10px 0;">
+                        <strong>BOD:</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;" id="bod"></div>
+                        </div>
+                        <p>90% melebihi batas normal</p>
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <strong>Merkuri:</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;" id="mercury"></div>
+                        </div>
+                        <p>75% melebihi batas aman</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tim Section -->
+        <div id="team" class="content-section">
+            <h2>Anggota Kelompok</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.1em;">
+                Tim peneliti yang menyusun analisis studi kasus pencemaran limbah B3
+            </p>
+            <div class="team-grid">
+                <div class="member-card">
+                    <h3>Pahrizal</h3>
+                    <p>Koordinator Tim</p>
+                </div>
+                <div class="member-card">
+                    <h3>Nike</h3>
+                    <p>Peneliti Kasus</p>
+                </div>
+                <div class="member-card">
+                    <h3>Aurelia</h3>
+                    <p>Analisis Data</p>
+                </div>
+                <div class="member-card">
+                    <h3>Nadya</h3>
+                    <p>Dokumentasi</p>
+                </div>
+                <div class="member-card">
+                    <h3>Najwa</h3>
+                    <p>Riset Literatur</p>
+                </div>
+                <div class="member-card">
+                    <h3>Nazwa</h3>
+                    <p>Analisis Dampak</p>
+                </div>
+                <div class="member-card">
+                    <h3>Lusiyana</h3>
+                    <p>Penyusunan Laporan</p>
+                </div>
+                <div class="member-card">
+                    <h3>Adrian</h3>
+                    <p>Riset Solusi</p>
+                </div>
+                <div class="member-card">
+                    <h3>Nalyah</h3>
+                    <p>Editor</p>
+                </div>
+                <div class="member-card">
+                    <h3>Mutiara</h3>
+                    <p>Desainer Presentasi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solusi Section -->
+        <div id="solutions" class="content-section">
+            <h2>Solusi dan Pencegahan</h2>
+            
+            <div class="case-study">
+                <h3>Solusi Teknologi</h3>
+                <div class="solution-box">
+                    <h4>🔬 Teknologi Pengolahan Limbah B3</h4>
+                    <ul>
+                        <li><strong>Insinerasi:</strong> Pembakaran pada suhu tinggi untuk menghancurkan zat berbahaya</li>
+                        <li><strong>Stabilisasi/Solidifikasi:</strong> Mengubah limbah menjadi bentuk stabil dan tidak berbahaya</li>
+                        <li><strong>Bioremediasi:</strong> Menggunakan mikroorganisme untuk mengurai kontaminan</li>
+                        <li><strong>Fitoremediasi:</strong> Menggunakan tanaman untuk menyerap dan mengurai polutan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="case-study">
+                <h3>Regulasi dan Kebijakan</h3>
+                <div class="solution-box">
+                    <h4>📋 Kerangka Hukum yang Diperlukan</h4>
+                    <ul>
+                        <li><strong>Perizinan Ketat:</strong> Sistem perizinan dan monitoring yang ketat untuk industri</li>
+                        <li><strong>Sanksi Tegas:</strong> Hukuman berat bagi pelanggar pembuangan limbah B3</li>
+                        <li><strong>Extended Producer Responsibility:</strong> Tanggung jawab produsen terhadap limbah produknya</li>
+                        <li><strong>Sertifikasi Pengelola:</strong> Standar kompetensi untuk pengelola limbah B3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="case-study">
+                <h3>Peran Masyarakat</h3>
+                <div class="solution-box">
+                    <h4>👥 Partisipasi Aktif Masyarakat</h4>
+                    <ul>
+                        <li><strong>Edukasi Lingkungan:</strong> Meningkatkan kesadaran tentang bahaya limbah B3</li>
+                        <li><strong>Monitoring Komunitas:</strong> Melaporkan aktivitas mencurigakan ke otoritas</li>
+                        <li><strong>Konsumsi Bertanggung Jawab:</strong> Memilih produk ramah lingkungan</li>
+                        <li><strong>Advokasi:</strong> Mendorong pemerintah untuk kebijakan yang lebih ketat</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span class="stat-number">70%</span>
+                    <div>Pengurangan Limbah B3 dengan Teknologi Modern</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">95%</span>
+                    <div>Efektivitas Pengolahan yang Proper</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">80%</span>
+                    <div>Pencegahan dengan Regulasi Ketat</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update active button
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Animate progress bars when cases section is shown
+            if (sectionId === 'cases') {
+                setTimeout(() => {
+                    animateProgressBars();
+                }, 300);
+            }
+
+            // Animate counters when home section is shown
+            if (sectionId === 'home') {
+                setTimeout(() => {
+                    animateCounters();
+                }, 300);
+            }
+        }
+
+        // Counter animation
+        function animateCounters() {
+            const counters = [
+                { element: document.getElementById('counter1'), target: 14, suffix: '' },
+                { element: document.getElementById('counter2'), target: 60, suffix: '' },
+                { element: document.getElementById('counter3'), target: 3, suffix: '' }
+            ];
+
+            counters.forEach(counter => {
+                let current = 0;
+                const increment = counter.target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= counter.target) {
+                        counter.element.textContent = counter.target + counter.suffix;
+                        clearInterval(timer);
+                    } else {
+                        counter.element.textContent = Math.floor(current) + counter.suffix;
+                    }
+                }, 30);
+            });
+        }
+
+        // Progress bar animation
+        function animateProgressBars() {
+            const bars = document.querySelectorAll('.progress-fill');
+            bars.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.width = bar.style.width;
+                }, index * 200);
+            });
+        }
+
+        // Team card hover effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const memberCards = document.querySelectorAll('.member-card');
+            memberCards.forEach((card, index) => {
+                card.style.animationDelay = (index * 0.1) + 's';
+                card.style.animation = 'fadeInUp 0.6s ease-out forwards';
+            });
+
+            // Initialize counters on page load
+            animateCounters();
+        });
+
+        // Add scroll effect for timeline items
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        // Smooth scroll behavior for timeline items
+        window.addEventListener('scroll', function() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            timelineItems.forEach(item => {
+                if (isInViewport(item)) {
+                    item.style.transform = 'translateY(0)';
+                    item.style.opacity = '1';
+                }
+            });
+        });
+
+        // Add some interactive elements
+        document.querySelectorAll('.case-study').forEach(study => {
+            study.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            study.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add click effect to stat cards
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
